@@ -155,7 +155,9 @@
       <p class="label">Fotografía</p>
       <h2 class="h-l" data-reveal>${esc(F.titulo)} <span class="script">${esc(F.script)}</span></h2>
       <p class="gallery-note">${esc(F.nota)}</p>
-      ${fig(lead, 'g-lead')}
+      <figure class="g-fig g-lead"><div class="g-img mask_reveal"><img src="${esc(lead.src)}" alt="${esc((lead.titulo ? lead.titulo + '. ' : '') + lead.pie)}" loading="lazy" decoding="async"></div>
+        <figcaption>${lead.titulo ? `<em class="g-title">«${esc(lead.titulo)}»</em> ` : ''}${esc(lead.pie)}${lead.expo ? ` <span class="g-expo">${lead.expoUrl ? `<a href="${esc(lead.expoUrl)}" ${ext}>${esc(lead.expo)}</a>` : esc(lead.expo)}</span>` : ''}</figcaption></figure>
+      ${F.serie && F.serie.length ? `<div class="g-serie">${F.serie.map(f => `<div class="g-img mask_reveal ${f.forma === 'horizontal' ? 'wide' : 'sq'}"><img src="${esc(f.src)}" alt="${esc(f.alt)}" loading="lazy" decoding="async"></div>`).join('')}</div>` : ''}
       ${resto.length ? `<div class="g-grid">${resto.map((f, i) => fig(f, i === 0 ? 'g-tall' : '')).join('')}</div>` : ''}
     </section>`;
     })() : ''}

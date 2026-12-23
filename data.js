@@ -27,7 +27,13 @@ window.UGC = {
     script: 'ojo de sapo',
     nota: 'Calles, gestos y personas que me hicieron detenerme.',
     fotos: [
-      { src: 'https://kandellacanela.github.io/portafolio-archivos/media/f-ituango.jpg', pie: 'Ituango, Antioquia. La calle a la hora en que todos pasan.' }
+      { src: 'https://kandellacanela.github.io/portafolio-archivos/media/f-ituango.jpg', titulo: 'Punto de encuentro', pie: 'Ituango, Antioquia.', expo: 'Expuesta en el Encuentro de Fotografía de Palmira', expoUrl: 'https://www.instagram.com/encuentrofotopal/' }
+    ],
+    // Fotos pequeñas de Ituango, debajo de la grande (las cuadradas primero, la horizontal al final)
+    serie: [
+      { src: 'https://kandellacanela.github.io/portafolio-archivos/media/f-ituango-chiva.jpg', alt: 'Un señor con sombrero ayuda a una niña a subir a una chiva pintada', forma: 'cuadrada' },
+      { src: 'https://kandellacanela.github.io/portafolio-archivos/media/f-ituango-cine.jpg', alt: 'Un hombre de espaldas mira una proyección en una sala de techo de madera', forma: 'cuadrada' },
+      { src: 'https://kandellacanela.github.io/portafolio-archivos/media/f-ituango-bici.jpg', alt: 'Una niña sube una calle empujando su bicicleta', forma: 'horizontal' }
     ]
   },
 

@@ -424,3 +424,22 @@ a:hover .roll > span, button:hover .roll > span { transform: translateY(-100%); 
 .work + .ig { padding-top: 6rem; }
 .work + .ig > .container { border-top: 1px solid #f8f1e033; padding-top: 5rem; }
 .doc { padding-top: 2rem; }
+
+/* Fotografía: título de la foto principal, exposición y serie pequeña de Ituango */
+.g-lead figcaption { font-size: .9rem; display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: baseline; max-width: none; }
+.g-title { font-style: normal; font-weight: 600; }
+.g-expo a { color: var(--mar); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.g-serie { display: grid; grid-template-columns: 1fr 1fr 1.778fr; gap: clamp(.8rem, 1.6vw, 1.5rem); margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.g-serie .sq { aspect-ratio: 1 / 1; }
+.g-serie .wide { aspect-ratio: 16 / 9; }
+@media (max-width: 767px) {
+  .g-serie { grid-template-columns: 1fr 1fr; }
+  .g-serie .wide { grid-column: 1 / -1; }
+}
+
+/* Celular: portada un poco más corta y menos aire antes de las marcas */
+@media (max-width: 767px) {
+  .header { height: 260vh; }
+  .applause { padding-top: 4rem; }
+  .applause .label.center { margin-bottom: 2.5rem; }
+}
