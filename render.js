@@ -13,7 +13,7 @@
   };
   const mail = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 
-  const navL = [['#marcas', 'Marcas'], ['#trabajo', 'Mi trabajo'], ['#nichos', 'Lo que cuento']];
+  const navL = [['#marcas', 'Marcas'], ['#trabajo', 'Mi trabajo'], ['#nichos', 'Lo que cuento'], ['#paquetes', 'Paquetes']];
   const navR = [['#sobre-mi', 'Sobre mí'], ['#contacto', 'Contacto']];
   const nav = [...navL, ...navR];
   const piezas = D.contenido.piezas;
@@ -177,7 +177,7 @@
       <div class="heads" aria-hidden="true">
         <div class="heads_script script">${esc(D.lema)}</div>
         <div class="heads_img mask_reveal"><img src="${esc(D.medios.nichos)}" alt="" loading="lazy" decoding="async"></div>
-        ${nicheWords.map((w, k) => `<div class="heads_word hd${k}" data-speed="${[1.2, 0.8, 0.95][k]}">${esc(w)}</div>`).join('')}
+        ${nicheWords.map((w, k) => `<div class="heads_word hd${k}" data-speed="${[1.2, 0.8, 0.95, 1.1, 0.9][k]}">${esc(w)}</div>`).join('')}
       </div>` : ''}`).join('')}
 
       <div class="types container">
@@ -193,6 +193,33 @@
       </div>
     </section>
 
+
+    ${D.tarifas ? (() => {
+      const T = D.tarifas, check = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      return `
+    <!-- 04d · PAQUETES: pestañas, sin precios -->
+    <section class="section container tarifas" id="paquetes">
+      <p class="label">${esc(T.label)}</p>
+      <h2 class="h-l" data-reveal>${esc(T.titulo)} <span class="script">${esc(T.script)}</span></h2>
+      <div class="tf-tabs" role="tablist" aria-label="Paquetes">${T.paquetes.map((p, i) => `
+        <button type="button" class="tf-tab" role="tab" id="tf-tab-${i}" aria-controls="tf-panel-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(p.nombre)}</button>`).join('')}
+      </div>
+      ${T.paquetes.map((p, i) => `
+      <div class="tf-panel" role="tabpanel" id="tf-panel-${i}" aria-labelledby="tf-tab-${i}" ${i === 0 ? '' : 'hidden'}>
+        <div class="tf-left">
+          <p class="tf-name">${esc(p.nombre)}</p>
+          ${p.meta && p.meta.length ? `<p class="tf-meta">${p.meta.map(m => `<span>${esc(m)}</span>`).join('')}</p>` : ''}
+          ${p.frase ? `<p class="tf-frase">${esc(p.frase)}</p>` : ''}
+          <a class="tf-btn" href="#contacto" data-paquete="${i}">Pedir tarifas →</a>
+        </div>
+        <div class="tf-right">
+          <p class="tf-lbl">Incluye</p>
+          <ul>${p.incluye.map(x => `<li><span class="tf-check">${check}</span>${esc(x)}</li>`).join('')}</ul>
+        </div>
+        <p class="tf-note">${esc(T.nota)}</p>
+      </div>`).join('')}
+    </section>`;
+    })() : ''}
 
     ${D.documental ? (() => {
       const M = D.documental, [tall, ...otras] = M.fotos;
@@ -238,6 +265,26 @@
       <h2 class="h-l color-change">${esc(D.contacto.titulo)}</h2>
       <p class="footer-text">${esc(D.contacto.texto)}</p>
     </div>
+    ${D.contacto.form ? (() => {
+      const C = D.contacto.form, paquetes = D.tarifas ? D.tarifas.paquetes : [];
+      return `
+    <div class="container">
+      <form class="cf" id="cf" novalidate>
+        <h3 class="cf-title">${esc(C.titulo)}</h3>
+        <label>Nombre *<input name="nombre" required autocomplete="name" placeholder="¿Cómo te llamas?"></label>
+        <label>Correo electrónico *<input name="correo" type="email" required autocomplete="email" placeholder="tu@marca.com"></label>
+        <label>Paquete<select name="presupuesto">${paquetes.map(p => `<option>${esc(p.nombre)}</option>`).join('')}<option>Todavía no lo sé</option></select></label>
+        <label>Servicio<select name="servicio">${C.servicios.map(x => `<option>${esc(x)}</option>`).join('')}</select></label>
+        <label class="cf-full">Cuéntame tu idea *<textarea name="detalles" rows="4" required placeholder="¿Qué quieres contar, para cuándo y dónde se va a ver?"></textarea></label>
+        <p class="cf-error cf-full" role="alert" hidden></p>
+        <div class="cf-actions cf-full">
+          <button type="submit" class="cf-btn" data-via="correo">Enviar por correo →</button>
+          <button type="button" class="cf-btn alt" data-via="instagram">Enviar por Instagram</button>
+        </div>
+        <p class="cf-note cf-full" aria-live="polite">Se abre tu correo con el mensaje listo para enviar. Si prefieres Instagram, copio el mensaje y abro mi chat: solo tienes que pegarlo.</p>
+      </form>
+    </div>`;
+    })() : ''}
     <div class="loc-list">
       <a href="mailto:${esc(D.contacto.email)}" class="loc"><span class="h-m">${esc(D.contacto.email)}</span><span class="phone">Email <span class="circle">${mail}</span></span></a>
     </div>
@@ -259,4 +306,48 @@
     <div class="viewer-stage"></div>
     <p class="viewer-cap"></p>
   </div>`;
+
+  /* ---------- Tarifas: pestañas ---------- */
+  const tabs = [...document.querySelectorAll('.tf-tab')];
+  const showTab = (i, focus) => tabs.forEach((t, k) => {
+    const on = k === i; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    if (on && focus) t.focus();
+  });
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => showTab(i));
+    t.addEventListener('keydown', e => {
+      const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k) return;
+      e.preventDefault(); showTab((i + k + tabs.length) % tabs.length, true);
+    });
+  });
+
+  /* ---------- Formulario de contacto: correo o Instagram, sin celular ---------- */
+  const form = document.getElementById('cf');
+  if (form) {
+    const sel = form.elements.presupuesto, err = form.querySelector('.cf-error'), note = form.querySelector('.cf-note');
+    document.querySelectorAll('.tf-btn[data-paquete]').forEach(a => a.addEventListener('click', () => { sel.selectedIndex = +a.dataset.paquete; }));
+    const read = () => {
+      const f = form.elements, faltan = [];
+      ['nombre', 'correo', 'detalles'].forEach(n => { const ok = f[n].value.trim() && (n !== 'correo' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f[n].value.trim())); f[n].setAttribute('aria-invalid', !ok); if (!ok) faltan.push(f[n]); });
+      if (faltan.length) { err.textContent = 'Falta tu nombre, un correo válido o contarme tu idea.'; err.hidden = false; faltan[0].focus(); return null; }
+      err.hidden = true;
+      const v = n => f[n].value.trim();
+      return {
+        asunto: `Quiero contar una historia contigo: ${v('presupuesto')}`,
+        texto: `¡Hola, Ella! Vi tu portafolio y me gustaría que contemos una historia juntos.\n\nSoy ${v('nombre')} · ${v('correo')}\nMe interesa: ${v('presupuesto')}${v('presupuesto').startsWith(v('servicio')) ? '' : `\nServicio: ${v('servicio')}`}\n\nMi idea:\n${v('detalles')}\n\n¿Hablamos?`
+      };
+    };
+    form.addEventListener('submit', e => {
+      e.preventDefault(); const m = read(); if (!m) return;
+      location.href = `mailto:${D.contacto.email}?subject=${encodeURIComponent(m.asunto)}&body=${encodeURIComponent(m.texto)}`;
+    });
+    form.querySelector('[data-via="instagram"]').addEventListener('click', async () => {
+      const m = read(); if (!m) return;
+      const win = window.open(D.contacto.form.instagram, '_blank', 'noopener');
+      try { await navigator.clipboard.writeText(m.texto); note.textContent = 'Listo: copié tu mensaje. Pégalo en el chat de Instagram que se acaba de abrir.'; }
+      catch (x) { note.textContent = 'Se abrió mi chat de Instagram. Copia tu mensaje y pégalo allí.'; }
+      if (!win) location.href = D.contacto.form.instagram;
+    });
+  }
 })();

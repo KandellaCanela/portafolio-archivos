@@ -443,3 +443,80 @@ a:hover .roll > span, button:hover .roll > span { transform: translateY(-100%); 
   .applause { padding-top: 4rem; }
   .applause .label.center { margin-bottom: 2.5rem; }
 }
+
+/* ============ Tarifas: pestañas y tarjeta vinotinto ============ */
+.tarifas { padding-top: 4rem; }
+.tarifas .label { margin-bottom: 1.2rem; }
+.tarifas .h-l .script { color: var(--mar); font-size: 1.15em; line-height: .6; padding: 0 .06em; }
+.tf-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 4rem; }
+.tf-tab { padding: .95rem 1.4rem; border-radius: 18px 18px 0 0; background: var(--arena, #e6d2bd); color: var(--vino); font-size: .92rem; font-weight: 500; transition: background-color .3s, color .3s; }
+.tf-tab[aria-selected="true"] { background: var(--vino); color: var(--cream); }
+@media (hover: hover) { .tf-tab[aria-selected="false"]:hover { background: #dcc3a8; } }
+.tf-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem clamp(2rem, 6vw, 6rem); padding: clamp(1.8rem, 4vw, 3.4rem); background: var(--vino); color: var(--cream); border-radius: 0 24px 24px 24px; }
+.tf-panel[hidden] { display: none; }
+.tf-left { display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; padding-right: clamp(0rem, 3vw, 3rem); border-right: 1px solid #f8f1e033; }
+.tf-lbl { font-size: .8rem; opacity: .75; }
+.tf-price { font-size: clamp(3rem, 8vw, 6.6rem); line-height: .95; font-weight: 500; letter-spacing: -.02em; color: var(--mostaza); }
+.tf-price small { font-size: .2em; letter-spacing: 0; margin-left: .4em; color: var(--cream); font-weight: 500; }
+.tf-meta { display: flex; flex-wrap: wrap; gap: .5rem; }
+.tf-meta span { padding: .4rem .85rem; border-radius: 99px; background: #f8f1e01f; font-size: .82rem; }
+.tf-btn { margin-top: .8rem; padding: 1rem 1.6rem; border-radius: 99px; background: var(--cream); color: var(--vino); font-weight: 600; font-size: .95rem; transition: background-color .3s, transform .3s; }
+@media (hover: hover) { .tf-btn:hover { background: var(--mostaza); transform: translateY(-2px); } }
+.tf-right ul { margin-top: 1.2rem; }
+.tf-right li { display: flex; gap: .9rem; align-items: flex-start; padding: .95rem 0; border-bottom: 1px solid #f8f1e026; font-size: 1.02rem; line-height: 1.45; }
+.tf-right li:last-child { border-bottom: 0; }
+.tf-check { flex: none; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 1px solid var(--mostaza); color: var(--mostaza); margin-top: -.05rem; }
+.tf-check svg { width: 1rem; height: 1rem; }
+.tf-note { grid-column: 1 / -1; padding-top: 1.6rem; border-top: 1px solid #f8f1e033; font-size: .88rem; opacity: .85; max-width: 52rem; }
+@media (max-width: 767px) {
+  .tf-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 3rem calc(var(--pad) * -1) 0; padding: 0 var(--pad); }
+  .tf-tabs::-webkit-scrollbar { display: none; }
+  .tf-tab { flex: none; padding: .85rem 1.1rem; font-size: .85rem; }
+  .tf-panel { grid-template-columns: 1fr; border-radius: 0 0 22px 22px; }
+  .tf-left { padding-right: 0; border-right: 0; padding-bottom: 1.6rem; border-bottom: 1px solid #f8f1e033; }
+}
+
+/* ============ Formulario de contacto ============ */
+.cf { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem 1rem; max-width: 52rem; margin: 0 auto 4rem; padding: clamp(1.6rem, 4vw, 2.6rem); background: #efe2c9; border-radius: 24px; }
+.cf-title { grid-column: 1 / -1; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 500; line-height: 1.1; margin-bottom: .6rem; }
+.cf label { display: flex; flex-direction: column; gap: .5rem; font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.cf input, .cf select, .cf textarea { font: inherit; font-size: 1rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--vino); background: var(--cream); border: 1px solid #6e142333; border-radius: 14px; padding: .95rem 1rem; width: 100%; }
+.cf select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%236e1423' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .9rem center; background-size: 1.1rem; padding-right: 2.6rem; }
+.cf textarea { resize: vertical; min-height: 7rem; }
+.cf input::placeholder, .cf textarea::placeholder { color: #6e142380; }
+.cf input:focus, .cf select:focus, .cf textarea:focus { outline: 2px solid var(--mar); outline-offset: 1px; }
+.cf [aria-invalid="true"] { border-color: #b3261e; }
+.cf-full { grid-column: 1 / -1; }
+.cf-error { color: #b3261e; font-size: .9rem; font-weight: 500; }
+.cf-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: .3rem; }
+.cf-btn { flex: 1 1 14rem; padding: 1.05rem 1.4rem; border-radius: 99px; background: var(--vino); color: var(--cream); font-weight: 600; font-size: 1rem; transition: background-color .3s, color .3s; }
+.cf-btn.alt { background: transparent; color: var(--vino); box-shadow: inset 0 0 0 1.5px var(--vino); }
+@media (hover: hover) { .cf-btn:hover { background: var(--vino-deep); } .cf-btn.alt:hover { background: var(--vino); color: var(--cream); } }
+.cf-note { font-size: .85rem; line-height: 1.45; opacity: .85; }
+@media (max-width: 767px) { .cf { grid-template-columns: 1fr; } }
+.tf-frase { max-width: 26rem; font-size: 1.05rem; line-height: 1.45; font-style: italic; opacity: .92; }
+
+/* Paquetes sin precio: el nombre ocupa el lugar del valor */
+.tf-name { font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1; font-weight: 500; letter-spacing: -.02em; color: var(--mostaza); max-width: 12ch; }
+
+/* Fotos de Ella con su formato original, sin recortes (pedido el 23 de diciembre) */
+.step .media:has(img[src*="f-muralla"]) { aspect-ratio: 4 / 3; }
+.step .media:has(img[src*="f-cebolla"]),
+.step .media:has(img[src*="f-manto"]) { aspect-ratio: 1 / 1; }
+.step .media:has(img[src*="f-mar"]) { aspect-ratio: 9 / 16; width: 52%; }
+.heads_img:has(img[src*="f-sapo"]) { height: auto; aspect-ratio: 2048 / 1638; }
+@media (max-width: 767px) {
+  .step .media:has(img[src*="f-mar"]) { width: 78%; }
+  .heads:has(img[src*="f-sapo"]) { height: calc(14vh + 88vw * .8 + 2rem); margin-bottom: 4rem; }
+  .heads .hd0 { top: calc(14vh + 88vw * .06); }
+  .heads .hd1 { top: calc(14vh + 88vw * .2); }
+  .heads .hd2 { top: calc(14vh + 88vw * .34); }
+  .heads .hd3 { top: calc(14vh + 88vw * .48); left: 10%; }
+  .heads .hd4 { top: calc(14vh + 88vw * .62); right: 8%; }
+}
+
+/* Cinco palabras sobre el sapo: Lugares, Oficios, Rituales, Experiencias, Aventuras */
+@media (min-width: 768px) {
+  .heads .hd0 { top: 24vh; } .heads .hd1 { top: 40vh; } .heads .hd2 { top: 56vh; }
+  .heads .hd3 { left: 8%; top: 72vh; } .heads .hd4 { right: 12%; top: 88vh; }
+}

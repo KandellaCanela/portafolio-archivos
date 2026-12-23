@@ -70,7 +70,7 @@ window.UGC = {
   },
 
   nichos: {
-    palabras: ['Lugares', 'Oficios', 'Rituales'],
+    palabras: ['Lugares', 'Oficios', 'Rituales', 'Experiencias', 'Aventuras'],
     items: [
       { titulo: 'Viajes y lugares', texto: 'Llego despacio y dejo que el lugar hable primero.' },
       { titulo: 'Oficios y memoria', texto: 'Las manos que saben, los objetos que guardan y las historias que alguien decidió no olvidar.' },
@@ -82,7 +82,7 @@ window.UGC = {
   servicios: {
     titulo: 'Lo que puedo crear contigo',
     items: [
-      { titulo: 'Reels narrativos para hoteles y destinos', texto: 'Cuento un lugar como se cuenta un secreto: con calma, con humor y con ganas de que vayas.' },
+      { titulo: 'Crónicas de viaje para hoteles y destinos', texto: 'Cuento un lugar como se cuenta un secreto: con calma, con humor y con ganas de que vayas.' },
       { titulo: 'Fotografía contemplativa de lugares, personas y experiencias turísticas', texto: 'Me quedo hasta que la luz, un gesto o el silencio tengan algo que decir.' },
       { titulo: 'Videos UGC con alma para marcas', texto: 'Tu marca dentro de una historia vivida, contada en primera persona.' },
       { titulo: 'Guion y voz en off que despiertan asombro', texto: 'Busco la pregunta escondida en lo cotidiano y le pongo palabras.' },
@@ -125,10 +125,61 @@ window.UGC = {
     ]
   },
 
+  // Paquetes: una pestaña por paquete. Sin precios: las tarifas se mandan aparte, por mensaje.
+  tarifas: {
+    label: 'Paquetes',
+    titulo: 'Escoge cómo lo',
+    script: 'contamos',
+    nota: 'Cada historia pide algo distinto. Cuéntame la tuya y te envío las tarifas con una propuesta a tu medida.',
+    paquetes: [
+      { nombre: 'Video UGC', meta: ['1 video', '15 a 60 s'],
+        frase: 'Tu producto o servicio, contado en primera persona y listo para tus redes y anuncios.', incluye: [
+        'Un video vertical de 15 a 60 segundos, contado en primera persona.',
+        'Conozco tu marca a fondo: tu público, lo que ya has contado, tu competencia y tus referentes.',
+        'Idea creativa y guion antes de grabar.',
+        'Grabación y edición con mi mirada.',
+        'Dos rondas de ajustes.'
+      ] },
+      { nombre: 'Pack UGC', meta: ['Video + fotografía'],
+        frase: 'Una campaña completa, con videos y fotos que comparten la misma mirada.', incluye: [
+        'Varios videos UGC y una selección de fotografías para una campaña, un lanzamiento o una temporada.',
+        'Todo con una misma idea, un mismo tono y un mismo color.',
+        'Te armo una propuesta a tu medida según cuántas piezas necesites.'
+      ] },
+      { nombre: 'Crónica de viaje', meta: ['Para hoteles y destinos', '1 capítulo de 60 a 90 s'],
+        frase: 'No muestro solo el lugar: cuento lo que se siente estar ahí, como un capítulo de «Mientras tanto, el mundo».', incluye: [
+        'Visito y vivo tu lugar: la estadía, la gente, los rincones y los rituales que lo hacen único.',
+        'Investigo su historia y encuentro el hilo que la vuelve crónica.',
+        'Guion y voz en off en primera persona, con humor y admiración.',
+        'Rodaje cinematográfico, sonido del lugar y edición.',
+        'Un capítulo de 60 a 90 segundos y una versión corta de 15 a 30 para anuncios.'
+      ] },
+      { nombre: 'Fotografía', meta: ['20 fotos', '100 fotos', '250 o más'],
+        frase: 'Una galería editada de tu lugar, tu gente o tu experiencia.', incluye: [
+        'Fotografía contemplativa de lugares, personas y experiencias.',
+        'Entrego una galería editada, lista para usar en tu web, tus redes o tu prensa.',
+        'Paquetes de 20 fotos, de 100 fotos y de 250 en adelante.'
+      ] },
+      { nombre: 'Historias en mi Instagram', meta: ['1 o varias historias', 'En @kandella.canela'],
+        frase: 'Pruebo lo que haces y se lo cuento a mi comunidad tal como lo vivo.', incluye: [
+        'Pruebo tu servicio o tu producto y lo cuento en mis historias de Instagram.',
+        'Puede ser una sola historia o una serie de varias.',
+        'Llega a una comunidad de 15,4 mil personas en 45 países.',
+        'Te cuento formato y tiempos en una propuesta a la medida.'
+      ] }
+    ]
+  },
+
   contacto: {
     titulo: '¿Qué historia quieres contar?',
     texto: 'Busco marcas, hoteles y proyectos de turismo, cultura y experiencias que quieran contar una historia con mirada propia.',
-    email: 'ojodesapo.colectivo@gmail.com'
+    email: 'ojodesapo.colectivo@gmail.com',
+    // Formulario: se envía por correo (mensaje ya escrito) o por Instagram (se copia el mensaje y se abre el chat). Sin celular.
+    form: {
+      titulo: 'Háblame de tu proyecto',
+      servicios: ['Video UGC', 'Crónica de viaje', 'Fotografía', 'Historias en mi Instagram', 'Guion y voz en off', 'Edición', 'Proyecto completo: idea, rodaje y edición'],
+      instagram: 'https://ig.me/m/kandella.canela'
+    }
   },
 
   redes: [{ nombre: 'Instagram', usuario: '@kandella.canela', url: 'https://www.instagram.com/kandella.canela/' }],
