@@ -55,7 +55,8 @@ window.UGC = {
     titulo: 'Marcas que confiaron en mí',
     lista: [
       { nombre: 'Matt Experiencias', url: 'https://www.instagram.com/matt.experiencias/' },
-      { nombre: 'Colombia en tus ojos Tours', url: 'https://www.instagram.com/colombiaentusojostours/' }
+      { nombre: 'Colombia en tus ojos Tours', url: 'https://www.instagram.com/colombiaentusojostours/' },
+      { nombre: 'Vuela en Parapente', url: 'https://www.instagram.com/vuela_en_parapente/' }
     ]
   },
 
@@ -65,7 +66,9 @@ window.UGC = {
     nota: 'Una serie de viajes lentos para encontrar lo que casi no sale en las guías.',
     piezas: [
       { titulo: 'Medellín, habitar las ruedas del otro', tipo: 'Capítulo 1', nicho: 'Con Matt', src: 'https://kandellacanela.github.io/portafolio-archivos/media/medellin.mp4', completo: 'https://www.instagram.com/reel/DgySMartS0X/' },
-      { titulo: 'Santa Fe de Antioquia', tipo: 'Capítulo 2', nicho: 'Con Colombia en tus ojos', src: 'https://kandellacanela.github.io/portafolio-archivos/media/santafe.mp4', completo: 'https://www.instagram.com/reel/Dg6ApnnNEV_/' }
+      { titulo: 'Santa Fe de Antioquia', tipo: 'Capítulo 2', nicho: 'Con Colombia en tus ojos', src: 'https://kandellacanela.github.io/portafolio-archivos/media/santafe.mp4', completo: 'https://www.instagram.com/reel/Dg6ApnnNEV_/' },
+      // video: el reel entero, con sonido y subtítulos, que se abre en el visor (el src es el adelanto de 14 s sin sonido)
+      { titulo: 'Miedo a las alturas', tipo: 'Capítulo 3', nicho: 'Con Vuela en Parapente', src: 'https://kandellacanela.github.io/portafolio-archivos/media/parapente.mp4', video: 'https://kandellacanela.github.io/portafolio-archivos/media/parapente-completo.mp4' }
     ]
   },
 

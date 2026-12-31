@@ -520,3 +520,9 @@ a:hover .roll > span, button:hover .roll > span { transform: translateY(-100%); 
   .heads .hd0 { top: 24vh; } .heads .hd1 { top: 40vh; } .heads .hd2 { top: 56vh; }
   .heads .hd3 { left: 8%; top: 72vh; } .heads .hd4 { right: 12%; top: 88vh; }
 }
+
+/* Mi trabajo con tres capítulos: caben los tres en computador */
+@media (min-width: 992px) {
+  .few .hscroll_track:has(.panel:nth-of-type(3)) { gap: 1.6rem; }
+  .few .hscroll_track:has(.panel:nth-of-type(3)) .panel.img { width: min(calc((100vw - 31rem) / 3), 360px); }
+}

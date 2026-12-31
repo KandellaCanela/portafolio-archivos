@@ -33,7 +33,7 @@
     const p = piezas[i]; if (!p) return;
     lastFocus = from;
     $('.hscroll video').forEach(v => v.pause());
-    stage.innerHTML = isVideo(p.src) ? `<video src="${p.src}" controls autoplay playsinline></video>` : `<img src="${p.src}" alt="${p.titulo}">`;
+    stage.innerHTML = isVideo(p.src) ? `<video src="${p.video || p.src}" controls autoplay playsinline></video>` : `<img src="${p.src}" alt="${p.titulo}">`;
     cap.innerHTML = `${p.titulo} · ${p.tipo}${p.completo ? ` <a class="viewer-full" href="${p.completo}" target="_blank" rel="noopener">Ver completo en Instagram →</a>` : ''}`;
     viewer.hidden = false;
     requestAnimationFrame(() => viewer.classList.add('open'));
